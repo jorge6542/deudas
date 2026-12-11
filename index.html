@@ -42,7 +42,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--sub)}
 .ib:active{background:var(--card)}
 .ib svg{width:22px;height:22px}
-.hero{margin:18px 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero{margin:18px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tot{border-radius:22px;padding:16px 16px 18px;background:var(--card)}
 .tot .l{font-size:14px;color:var(--sub);display:flex;align-items:center;gap:7px}
 .tot .l i{width:8px;height:8px;border-radius:50%;display:inline-block}
@@ -290,7 +290,6 @@ function home(){
  h+=`<div class="hero${filt?' f':''}">
   <button class="tot me${filt==='me'?' on':''}" data-a="filt" data-v="me" aria-pressed="${filt==='me'}"><div class="l"><i style="background:var(--me)"></i>Me deben</div><div class="v money">${fmt(me)}</div><div class="n">${cMe?cMe+(cMe>1?' deudores':' deudor'):'Nadie te debe'}</div></button>
   <button class="tot yo${filt==='yo'?' on':''}" data-a="filt" data-v="yo" aria-pressed="${filt==='yo'}"><div class="l"><i style="background:var(--yo)"></i>Debo</div><div class="v money">${fmt(yo)}</div><div class="n">${cYo?(cYo>1?`A ${cYo} personas o cuentas`:'A 1 persona o cuenta'):'No debes nada'}</div></button>
-  ${me+yo?`<div class="scale"><b style="flex-grow:${me};background:var(--me)"></b><b style="flex-grow:${yo};background:var(--yo)"></b></div>`:''}
  </div>`;
  if(!S.ents.length){
   h+=`<div class="empty"><svg viewBox="0 0 120 90" fill="none"><rect x="14" y="14" width="62" height="70" rx="12" fill="#33223b"/><rect x="26" y="30" width="30" height="6" rx="3" fill="#8f7aa8"/><rect x="26" y="44" width="38" height="6" rx="3" fill="#4a3554"/><rect x="26" y="58" width="22" height="6" rx="3" fill="#4a3554"/><circle cx="86" cy="30" r="20" fill="#8ecbff"/><path d="M77 30.5l6 6 11-12" stroke="#1a0f1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Todavía no hay deudas</b>Toca “Anotar deuda” para agregar a quien te debe, a quien le debes, o una tarjeta.</div>`;
@@ -597,7 +596,7 @@ async function shareApp(){
  try{await navigator.clipboard.writeText(APP_URL);toast('Link de la app copiado')}catch(e){toast(APP_URL)}
 }
 render();
-const VER='1796966889';
+const VER='1796966954';
 async function checkUpdate(){
  if(location.protocol!=='https:')return;
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const nv=(await r.text()).trim();
