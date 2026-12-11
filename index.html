@@ -585,6 +585,14 @@ async function shareApp(){
  try{await navigator.clipboard.writeText(APP_URL);toast('Link de la app copiado')}catch(e){toast(APP_URL)}
 }
 render();
+const VER='1796962120';
+async function checkUpdate(){
+ if(location.protocol!=='https:')return;
+ try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const nv=(await r.text()).trim();
+  if(nv&&nv!==VER&&sessionStorage.getItem('upd')!==nv){sessionStorage.setItem('upd',nv);location.replace(location.pathname+'?v='+nv)}}catch(e){}
+}
+checkUpdate();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('gesturechange',e=>e.preventDefault());
 let lastT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastT<300&&!e.target.closest('input,textarea,select'))e.preventDefault();lastT=n},{passive:false});
