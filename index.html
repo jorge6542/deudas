@@ -22,7 +22,7 @@
    PICTURE: los dos totales grandes arriba, con una barra que muestra la balanza entre ambos.
    COLOUR and TYPE: noche ciruela #1a0f1f, blanco, menta para "me deben", rosa para "debo", lila de apoyo. Inter Tight 300 grande + Inter.
    LAYOUT: una columna de teléfono; totales, personas, mis cuentas; botón + fijo abajo; hojas que suben desde abajo. */
-:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--card:#2a1b31;--card2:#33223b;--line:rgba(255,255,255,.08);--ink:#fff;--sub:#b9a9c7;--dim:#8f7aa8;--me:#7ee0b5;--me-bg:rgba(126,224,181,.13);--yo:#ff8fa3;--yo-bg:rgba(255,143,163,.13);--lila:#8f7aa8}
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--card:#2a1b31;--card2:#33223b;--line:rgba(255,255,255,.08);--ink:#fff;--sub:#b9a9c7;--dim:#8f7aa8;--me:#8ecbff;--me-bg:rgba(142,203,255,.14);--yo:#c9a7ff;--yo-bg:rgba(201,167,255,.15);--ok:#f3eefa;--ok-bg:rgba(255,255,255,.12);--lila:#8f7aa8}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 body{font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh}
@@ -30,7 +30,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 .big{font-family:"Inter Tight",Inter,sans-serif}
 .money{white-space:nowrap}
-:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -49,6 +49,12 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .tot .v{font:300 clamp(30px,9vw,44px)/1.05 "Inter Tight",Inter,sans-serif;margin-top:8px;letter-spacing:-.02em}
 .tot .n{font-size:13px;color:var(--dim);margin-top:4px}
 .tot.me .v{color:var(--me)}.tot.yo .v{color:var(--yo)}
+.tot{text-align:left;width:100%;border:2px solid transparent;transition:opacity .2s,border-color .2s}
+.tot:active{transform:scale(.98)}
+.tot.me.on{border-color:var(--me);background:var(--me-bg)}.tot.yo.on{border-color:var(--yo);background:var(--yo-bg)}
+.hero.f .tot:not(.on){opacity:.45}
+.tot .n b{font-weight:600}
+.clr{color:var(--sub);font-size:14px;font-weight:500;padding:8px 4px}
 .scale{grid-column:1/-1;display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--card);gap:3px}
 .scale b{display:block;height:100%;border-radius:99px;transition:flex-grow .5s}
 .bal{grid-column:1/-1;font-size:14px;color:var(--sub);margin-top:-2px}
@@ -89,7 +95,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .ehead .net{font-size:16px;color:var(--sub)}
 .ehead .net b{font:300 34px/1.1 "Inter Tight",Inter,sans-serif;display:block;margin-top:4px}
 .hint{font-size:13px;color:var(--dim);text-align:center;margin:10px 0 0}
-.sw{position:relative;border-radius:20px;overflow:hidden;background:var(--me);margin-bottom:10px}
+.sw{position:relative;border-radius:20px;overflow:hidden;background:var(--ok);margin-bottom:10px}
 .sw .bgl{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;color:#1a0f1f;font-weight:600;gap:8px;opacity:.75;transition:opacity .15s}
 .sw.arm .bgl{opacity:1}
 .sw .bgl svg{width:22px;height:22px}
@@ -109,14 +115,14 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .cq+.cq{border-top:1px solid var(--line)}
 .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center;flex:none;transition:.15s}
 .ck svg{width:15px;height:15px;opacity:0}
-.cq.on .ck{background:var(--me);border-color:var(--me);color:#1a0f1f}
+.cq.on .ck{background:var(--ok);border-color:var(--ok);color:#1a0f1f}
 .cq.on .ck svg{opacity:1}
 .cq.on .cl{color:var(--dim);text-decoration:line-through}
 .cq .cl{flex:1}
 .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .mo{height:56px;border-radius:14px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:500;gap:2px}
 .mo small{font-size:11px;font-weight:500;color:var(--dim)}
-.mo.paid{background:var(--me-bg);color:var(--me)}.mo.paid small{color:var(--me)}
+.mo.paid{background:var(--ok-bg);color:var(--ok)}.mo.paid small{color:var(--sub)}
 .mo.due{background:var(--yo-bg);color:var(--yo)}.mo.due small{color:var(--yo)}
 .mo.off{opacity:.3;pointer-events:none}
 .mo.now{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
@@ -186,7 +192,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .go.dang{background:var(--yo-bg);color:var(--yo);margin-top:10px}
 .chk{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:15px;min-height:44px}
 .chk .ck{border-color:var(--dim)}
-.chk.on .ck{background:var(--me);border-color:var(--me);color:#1a0f1f}.chk.on .ck svg{opacity:1}
+.chk.on .ck{background:var(--ok);border-color:var(--ok);color:#1a0f1f}.chk.on .ck svg{opacity:1}
 textarea.inp{height:110px;padding:12px 14px;resize:vertical;font-size:16px;font-family:ui-monospace,Menlo,monospace}
 .note{font-size:14px;color:var(--sub);line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translate(-50%,20px);opacity:0;background:#fff;color:#1a0f1f;border-radius:16px;padding:0 6px 0 16px;min-height:50px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.25s;z-index:60;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
@@ -264,7 +270,7 @@ function settle(d){
  return false;
 }
 
-let view={n:'home'},open=null,F=null,sheetKind=null,yearOf={},supClick=false;
+let filt='',view={n:'home'},open=null,F=null,sheetKind=null,yearOf={},supClick=false;
 const app=document.getElementById('app');
 
 function render(){
@@ -280,18 +286,24 @@ function home(){
  const sort=a=>a.sort((x,y)=>(y.n!==0)-(x.n!==0)||Math.abs(y.n)-Math.abs(x.n)||x.e.name.localeCompare(y.e.name));
  const ppl=sort(rows.filter(r=>!isAcc(r.e))),acc=sort(rows.filter(r=>isAcc(r.e)));
  const diff=me-yo;
- let h=`<div class="top"><h1 style="display:flex;align-items:center;gap:10px"><img src="icon-180.png" alt="" width="34" height="34" style="border-radius:10px">${me+yo?'Tus deudas':'Todo al día <span class="me-t">✓</span>'}</h1><div style="display:flex"><button class="ib" data-a="share" aria-label="Compartir la app">${IC.share}</button><button class="ib" data-a="settings" aria-label="Ajustes y copia de respaldo">${IC.gear}</button></div></div>`;
- h+=`<div class="hero">
-  <div class="tot me"><div class="l"><i style="background:var(--me)"></i>Me deben</div><div class="v money">${fmt(me)}</div><div class="n">${cMe?cMe+(cMe>1?' deudores':' deudor'):'Nadie te debe'}</div></div>
-  <div class="tot yo"><div class="l"><i style="background:var(--yo)"></i>Debo</div><div class="v money">${fmt(yo)}</div><div class="n">${cYo?(cYo>1?`A ${cYo} personas o cuentas`:'A 1 persona o cuenta'):'No debes nada'}</div></div>
+ let h=`<div class="top"><h1 style="display:flex;align-items:center;gap:10px"><img src="icon-180.png" alt="" width="34" height="34" style="border-radius:10px">${me+yo?'Tus deudas':'Todo al día <span style="color:var(--me)">✓</span>'}</h1><div style="display:flex"><button class="ib" data-a="share" aria-label="Compartir la app">${IC.share}</button><button class="ib" data-a="settings" aria-label="Ajustes y copia de respaldo">${IC.gear}</button></div></div>`;
+ h+=`<div class="hero${filt?' f':''}">
+  <button class="tot me${filt==='me'?' on':''}" data-a="filt" data-v="me" aria-pressed="${filt==='me'}"><div class="l"><i style="background:var(--me)"></i>Me deben</div><div class="v money">${fmt(me)}</div><div class="n">${cMe?cMe+(cMe>1?' deudores':' deudor'):'Nadie te debe'}</div></button>
+  <button class="tot yo${filt==='yo'?' on':''}" data-a="filt" data-v="yo" aria-pressed="${filt==='yo'}"><div class="l"><i style="background:var(--yo)"></i>Debo</div><div class="v money">${fmt(yo)}</div><div class="n">${cYo?(cYo>1?`A ${cYo} personas o cuentas`:'A 1 persona o cuenta'):'No debes nada'}</div></button>
   ${me+yo?`<div class="scale"><b style="flex-grow:${me};background:var(--me)"></b><b style="flex-grow:${yo};background:var(--yo)"></b></div>
   <div class="bal">${diff>0?`Si todos pagaran, te quedan <b class="me-t money">${fmt(diff)}</b> a favor.`:diff<0?`Si todos pagaran, igual te faltarían <b class="yo-t money">${fmt(-diff)}</b>.`:'Lo que te deben y lo que debes está empatado.'}</div>`:''}
  </div>`;
  if(!S.ents.length){
-  h+=`<div class="empty"><svg viewBox="0 0 120 90" fill="none"><rect x="14" y="14" width="62" height="70" rx="12" fill="#33223b"/><rect x="26" y="30" width="30" height="6" rx="3" fill="#8f7aa8"/><rect x="26" y="44" width="38" height="6" rx="3" fill="#4a3554"/><rect x="26" y="58" width="22" height="6" rx="3" fill="#4a3554"/><circle cx="86" cy="30" r="20" fill="#7ee0b5"/><path d="M77 30.5l6 6 11-12" stroke="#1a0f1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Todavía no hay deudas</b>Toca “Anotar deuda” para agregar a quien te debe, a quien le debes, o una tarjeta.</div>`;
+  h+=`<div class="empty"><svg viewBox="0 0 120 90" fill="none"><rect x="14" y="14" width="62" height="70" rx="12" fill="#33223b"/><rect x="26" y="30" width="30" height="6" rx="3" fill="#8f7aa8"/><rect x="26" y="44" width="38" height="6" rx="3" fill="#4a3554"/><rect x="26" y="58" width="22" height="6" rx="3" fill="#4a3554"/><circle cx="86" cy="30" r="20" fill="#8ecbff"/><path d="M77 30.5l6 6 11-12" stroke="#1a0f1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Todavía no hay deudas</b>Toca “Anotar deuda” para agregar a quien te debe, a quien le debes, o una tarjeta.</div>`;
  }else{
+  if(filt){
+   const sel=sort(rows.filter(r=>filt==='me'?r.n>0:r.n<0));
+   h+=`<div class="sec"><h2>${filt==='me'?'Te deben':'Les debes'}</h2><button class="clr" data-a="filt" data-v="">Ver todos</button></div>`;
+   h+=sel.length?`<div class="list">${sel.map(rowH).join('')}</div>`:`<div class="empty" style="padding:30px 24px"><b>${filt==='me'?'Nadie te debe':'No le debes a nadie'}</b>Toca el otro total o “Ver todos”.</div>`;
+  }else{
   if(ppl.length)h+=`<div class="sec"><h2>Personas</h2><span>${ppl.length}</span></div><div class="list">${ppl.map(rowH).join('')}</div>`;
   if(acc.length)h+=`<div class="sec"><h2>Mis cuentas</h2><span>Tarjetas y ahorro</span></div><div class="list">${acc.map(rowH).join('')}</div>`;
+  }
  }
  h+=`<button class="fab" data-a="new">${IC.plus}Anotar deuda</button>`;
  return h;
@@ -390,6 +402,7 @@ document.addEventListener('click',ev=>{
  if(a==='close'){closeSheet();return}
  if(a==='settings'){settings();return}
  if(a==='share'){shareApp();return}
+ if(a==='filt'){const v=b.dataset.v;filt=filt===v?'':v;render();return}
  if(a==='editEnt'){editEnt(id);return}
  if(a==='cuota'){const d=D(id),s=snap(),c=d.cuotas[+b.dataset.i];c.paid=!c.paid;c.date=Date.now();const done=settle(d);save();render();if(done)toast('¡Última cuota! Deuda pagada',s);return}
  if(a==='month'){const d=D(id),m=+b.dataset.m,i=d.paid.indexOf(m);i<0?d.paid.push(m):d.paid.splice(i,1);save();render();return}
@@ -490,7 +503,7 @@ function act(s,b){
   if(s==='nk'){F.nk=b.dataset.v;drawNew();return}
   if(s==='addEnt'){const nm=document.getElementById('nName').value.trim();if(!nm){toast('Escribe un nombre');return}
    const kind=F.type==='dividir'?'persona':F.nk;const used=S.ents.map(e=>e.color);
-   const e={id:uid(),name:nm,kind,color:kind==='tarjeta'?'#ffd479':kind==='ahorro'?'#7ee0b5':(COLS.find(c=>!used.includes(c))||COLS[S.ents.length%COLS.length])};
+   const e={id:uid(),name:nm,kind,color:kind==='tarjeta'?'#ffd479':kind==='ahorro'?'#8be6e6':(COLS.find(c=>!used.includes(c))||COLS[S.ents.length%COLS.length])};
    S.ents.push(e);save();F.adding=false;F.nk='persona';F.nName='';
    if(F.type==='dividir'&&F.payer==='yo')F.who.push(e.id);else{F.ent=e.id;if(isAcc(e))F.dir='yo'}
    drawNew();return}
@@ -585,7 +598,7 @@ async function shareApp(){
  try{await navigator.clipboard.writeText(APP_URL);toast('Link de la app copiado')}catch(e){toast(APP_URL)}
 }
 render();
-const VER='1796962120';
+const VER='1796966827';
 async function checkUpdate(){
  if(location.protocol!=='https:')return;
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const nv=(await r.text()).trim();
