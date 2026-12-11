@@ -290,8 +290,7 @@ function home(){
  h+=`<div class="hero${filt?' f':''}">
   <button class="tot me${filt==='me'?' on':''}" data-a="filt" data-v="me" aria-pressed="${filt==='me'}"><div class="l"><i style="background:var(--me)"></i>Me deben</div><div class="v money">${fmt(me)}</div><div class="n">${cMe?cMe+(cMe>1?' deudores':' deudor'):'Nadie te debe'}</div></button>
   <button class="tot yo${filt==='yo'?' on':''}" data-a="filt" data-v="yo" aria-pressed="${filt==='yo'}"><div class="l"><i style="background:var(--yo)"></i>Debo</div><div class="v money">${fmt(yo)}</div><div class="n">${cYo?(cYo>1?`A ${cYo} personas o cuentas`:'A 1 persona o cuenta'):'No debes nada'}</div></button>
-  ${me+yo?`<div class="scale"><b style="flex-grow:${me};background:var(--me)"></b><b style="flex-grow:${yo};background:var(--yo)"></b></div>
-  <div class="bal">${diff>0?`Si todos pagaran, te quedan <b class="me-t money">${fmt(diff)}</b> a favor.`:diff<0?`Si todos pagaran, igual te faltarían <b class="yo-t money">${fmt(-diff)}</b>.`:'Lo que te deben y lo que debes está empatado.'}</div>`:''}
+  ${me+yo?`<div class="scale"><b style="flex-grow:${me};background:var(--me)"></b><b style="flex-grow:${yo};background:var(--yo)"></b></div>`:''}
  </div>`;
  if(!S.ents.length){
   h+=`<div class="empty"><svg viewBox="0 0 120 90" fill="none"><rect x="14" y="14" width="62" height="70" rx="12" fill="#33223b"/><rect x="26" y="30" width="30" height="6" rx="3" fill="#8f7aa8"/><rect x="26" y="44" width="38" height="6" rx="3" fill="#4a3554"/><rect x="26" y="58" width="22" height="6" rx="3" fill="#4a3554"/><circle cx="86" cy="30" r="20" fill="#8ecbff"/><path d="M77 30.5l6 6 11-12" stroke="#1a0f1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Todavía no hay deudas</b>Toca “Anotar deuda” para agregar a quien te debe, a quien le debes, o una tarjeta.</div>`;
@@ -598,7 +597,7 @@ async function shareApp(){
  try{await navigator.clipboard.writeText(APP_URL);toast('Link de la app copiado')}catch(e){toast(APP_URL)}
 }
 render();
-const VER='1796966827';
+const VER='1796966889';
 async function checkUpdate(){
  if(location.protocol!=='https:')return;
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const nv=(await r.text()).trim();
