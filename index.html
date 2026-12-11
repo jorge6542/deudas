@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Deudas</title>
 <meta name="claude:search" content="App para anotar quién te debe plata y a quién le debes, con totales de me deben y debo. Permite abonos, cuotas que se marcan una a una, mensualidades por mes y dividir una cuenta entre varios. Se desliza una deuda para marcarla pagada. Parecida a un cuaderno de deudas o a Splitwise, con fondo oscuro.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,7 +24,7 @@
    LAYOUT: una columna de teléfono; totales, personas, mis cuentas; botón + fijo abajo; hojas que suben desde abajo. */
 :root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--card:#2a1b31;--card2:#33223b;--line:rgba(255,255,255,.08);--ink:#fff;--sub:#b9a9c7;--dim:#8f7aa8;--me:#7ee0b5;--me-bg:rgba(126,224,181,.13);--yo:#ff8fa3;--yo-bg:rgba(255,143,163,.13);--lila:#8f7aa8}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 body{font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;min-height:100dvh}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -187,7 +187,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .chk{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:15px;min-height:44px}
 .chk .ck{border-color:var(--dim)}
 .chk.on .ck{background:var(--me);border-color:var(--me);color:#1a0f1f}.chk.on .ck svg{opacity:1}
-textarea.inp{height:110px;padding:12px 14px;resize:vertical;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+textarea.inp{height:110px;padding:12px 14px;resize:vertical;font-size:16px;font-family:ui-monospace,Menlo,monospace}
 .note{font-size:14px;color:var(--sub);line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translate(-50%,20px);opacity:0;background:#fff;color:#1a0f1f;border-radius:16px;padding:0 6px 0 16px;min-height:50px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.25s;z-index:60;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -563,7 +563,7 @@ function settings(){
  sheetKind='set';F={};openSheet('Copia de respaldo');
  sb.innerHTML=`<p class="note" style="margin-top:6px">Tus deudas se guardan solo en este teléfono. Copia el respaldo y guárdalo en tus notas o mándatelo por chat. Si cambias de teléfono, lo pegas aquí abajo.</p>
  <button class="go" data-s="copy" style="margin-top:8px">Copiar respaldo</button>
- <div class="lab">Restaurar desde un respaldo</div><textarea class="inp" id="impT" placeholder="Pega aquí el respaldo"></textarea>
+ <div class="lab">Restaurar desde un respaldo</div><textarea class="inp" id="impT" placeholder="Pega aquí el respaldo" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
  <button class="go sec2" data-s="imp">Restaurar</button>
  <div class="lab">Zona peligrosa</div><button class="go dang" style="margin-top:0" data-s="wipe">Borrar todo</button>`;
  sf.innerHTML=`<p class="note" style="margin:0;text-align:center">${S.ents.length} personas y cuentas · ${S.debts.filter(d=>!d.done).length} deudas pendientes</p>`;
@@ -572,7 +572,7 @@ function setAct(s){
  if(s==='copy'){const txt='DEUDAS1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   (navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('Respaldo copiado'),()=>{const t=document.getElementById('impT');t.value=txt;t.select();toast('Cópialo desde el cuadro de abajo')});return}
  if(s==='imp'){let v=document.getElementById('impT').value.trim(),data=null;
-  try{if(v.startsWith('DEUDAS1:'))v=decodeURIComponent(escape(atob(v.slice(8))));data=JSON.parse(v)}catch(e){}
+  try{v=v.replace(/[`\s]/g,'');const k=v.search(/deudas1:/i);if(k>=0)v=decodeURIComponent(escape(atob(v.slice(k+8).replace(/[^A-Za-z0-9+/=]/g,''))));data=JSON.parse(v)}catch(e){}
   if(!data||!Array.isArray(data.ents)||!Array.isArray(data.debts)){toast('Ese respaldo no se pudo leer');return}
   ask('¿Restaurar este respaldo?','Reemplaza todo lo que hay ahora en la app.','Restaurar',()=>{const sn=snap();S=data;save();view={n:'home'};closeSheet();toast('Respaldo restaurado',sn)});return}
  if(s==='wipe'){ask('¿Borrar todo?','Se borran todas las personas, cuentas y deudas.','Borrar todo',()=>{const sn=snap();S={v:1,ents:[],debts:[]};save();view={n:'home'};closeSheet();toast('Todo borrado',sn)})}
@@ -585,6 +585,9 @@ async function shareApp(){
  try{await navigator.clipboard.writeText(APP_URL);toast('Link de la app copiado')}catch(e){toast(APP_URL)}
 }
 render();
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('gesturechange',e=>e.preventDefault());
+let lastT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastT<300&&!e.target.closest('input,textarea,select'))e.preventDefault();lastT=n},{passive:false});
 }
 </script>
 </body>
