@@ -233,6 +233,7 @@ const dLabel=t=>new Date(t).toLocaleDateString('es-CL',{day:'numeric',month:'sho
 const IC={
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -279,7 +280,7 @@ function home(){
  const sort=a=>a.sort((x,y)=>(y.n!==0)-(x.n!==0)||Math.abs(y.n)-Math.abs(x.n)||x.e.name.localeCompare(y.e.name));
  const ppl=sort(rows.filter(r=>!isAcc(r.e))),acc=sort(rows.filter(r=>isAcc(r.e)));
  const diff=me-yo;
- let h=`<div class="top"><h1 style="display:flex;align-items:center;gap:10px"><img src="icon-180.png" alt="" width="34" height="34" style="border-radius:10px">${me+yo?'Tus deudas':'Todo al día <span class="me-t">✓</span>'}</h1><button class="ib" data-a="settings" aria-label="Ajustes y copia de respaldo">${IC.gear}</button></div>`;
+ let h=`<div class="top"><h1 style="display:flex;align-items:center;gap:10px"><img src="icon-180.png" alt="" width="34" height="34" style="border-radius:10px">${me+yo?'Tus deudas':'Todo al día <span class="me-t">✓</span>'}</h1><div style="display:flex"><button class="ib" data-a="share" aria-label="Compartir la app">${IC.share}</button><button class="ib" data-a="settings" aria-label="Ajustes y copia de respaldo">${IC.gear}</button></div></div>`;
  h+=`<div class="hero">
   <div class="tot me"><div class="l"><i style="background:var(--me)"></i>Me deben</div><div class="v money">${fmt(me)}</div><div class="n">${cMe?cMe+(cMe>1?' deudores':' deudor'):'Nadie te debe'}</div></div>
   <div class="tot yo"><div class="l"><i style="background:var(--yo)"></i>Debo</div><div class="v money">${fmt(yo)}</div><div class="n">${cYo?(cYo>1?`A ${cYo} personas o cuentas`:'A 1 persona o cuenta'):'No debes nada'}</div></div>
@@ -388,6 +389,7 @@ document.addEventListener('click',ev=>{
  if(a==='new'){newDebt(id);return}
  if(a==='close'){closeSheet();return}
  if(a==='settings'){settings();return}
+ if(a==='share'){shareApp();return}
  if(a==='editEnt'){editEnt(id);return}
  if(a==='cuota'){const d=D(id),s=snap(),c=d.cuotas[+b.dataset.i];c.paid=!c.paid;c.date=Date.now();const done=settle(d);save();render();if(done)toast('¡Última cuota! Deuda pagada',s);return}
  if(a==='month'){const d=D(id),m=+b.dataset.m,i=d.paid.indexOf(m);i<0?d.paid.push(m):d.paid.splice(i,1);save();render();return}
@@ -576,7 +578,12 @@ function setAct(s){
  if(s==='wipe'){ask('¿Borrar todo?','Se borran todas las personas, cuentas y deudas.','Borrar todo',()=>{const sn=snap();S={v:1,ents:[],debts:[]};save();view={n:'home'};closeSheet();toast('Todo borrado',sn)})}
 }
 
-addEventListener('popstate',()=>{});
+const APP_URL='https://jorge6542.github.io/deudas/';
+async function shareApp(){
+ const data={title:'Deudas',text:'Anota quién te debe y a quién le debes, con cuotas, abonos y mensualidades:',url:APP_URL};
+ try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(APP_URL);toast('Link de la app copiado')}catch(e){toast(APP_URL)}
+}
 render();
 }
 </script>
